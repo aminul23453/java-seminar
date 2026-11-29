@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Messages')}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main class="container py-5">
+    <h1>Messages</h1>
+    <p th:if="${messages.empty}">No messages yet.</p>
+    <article th:each="message : ${messages}" class="card p-3 mb-3">
+        <h2 class="h5" th:text="${message.name}"></h2>
+        <p class="small"
+           th:text="|${message.email} · ${#temporals.format(message.sentAt, 'yyyy-MM-dd HH:mm:ss')}|"></p>
+        <p class="text-break mb-0" style="white-space: pre-wrap" th:text="${message.body}"></p>
+    </article>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

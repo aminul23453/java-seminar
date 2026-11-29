@@ -13,7 +13,14 @@
         <a class="brand me-3" th:href="@{/}">Pizza Archive</a>
         <a th:href="@{/}">Mainpage</a>
         <a th:href="@{/database}">Database</a>
-        <!-- navigation -->
+        <a th:href="@{/contact}">Contact</a>
+        <a th:if="${signedIn}" th:href="@{/messages}">Messages</a>
+        <!-- feature links -->
+        <a th:unless="${signedIn}" th:href="@{/login}">Login</a>
+        <a th:unless="${signedIn}" th:href="@{/register}">Registration</a>
+        <form th:if="${signedIn}" th:action="@{/logout}" method="post" class="m-0">
+            <button class="btn btn-link p-0">Logout</button>
+        </form>
     </div>
 </nav>
 <footer th:fragment="footer" class="container py-4 mt-5 footer">
