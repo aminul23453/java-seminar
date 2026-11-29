@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Database')}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main class="container py-5">
+    <h1>Database</h1>
+    <p class="lead">Price categories, pizzas and historical orders from the course dataset.</p>
+
+    <section class="mt-4">
+        <h2>Price categories</h2>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead><tr><th>Category</th><th>Price (HUF)</th></tr></thead>
+                <tbody>
+                <tr th:each="category : ${categories}">
+                    <td th:text="${category.name}"></td>
+                    <td th:text="${category.price}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="mt-4" id="orders">
+        <h2>Order history</h2>
+        <p th:text="|${orderCount} rows · Page ${page} of ${pageCount}|"></p>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead><tr><th>Pizza</th><th>Amount</th><th>Taken</th><th>Dispatched</th></tr></thead>
+                <tbody>
+                <tr th:each="order : ${orders}">
+                    <td th:text="${order.pizza}"></td>
+                    <td th:text="${order.amount}"></td>
+                    <td th:text="${#temporals.format(order.taken, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                    <td th:text="${#temporals.format(order.dispatched, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <a class="btn btn-outline-dark" th:if="${page > 1}"
+           th:href="@{/database(page=${page - 1})} + '#orders'">Previous</a>
+        <a class="btn btn-outline-dark" th:if="${page < pageCount}"
+           th:href="@{/database(page=${page + 1})} + '#orders'">Next</a>
+    </section>
+
+    <section class="mt-4">
+        <h2>Pizza catalogue</h2>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead><tr><th>Pizza</th><th>Category</th><th>Vegetarian</th><th>Price (HUF)</th></tr></thead>
+                <tbody>
+                <tr th:each="pizza : ${pizzas}">
+                    <td th:text="${pizza.name}"></td>
+                    <td th:text="${pizza.category}"></td>
+                    <td th:text="${pizza.vegetarian ? 'Yes' : 'No'}"></td>
+                    <td th:text="${pizza.price}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>
