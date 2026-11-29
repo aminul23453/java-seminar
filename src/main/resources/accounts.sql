@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS ps_account (
+    username VARCHAR(40) PRIMARY KEY,
+    password_hash VARCHAR(100) NOT NULL,
+    role VARCHAR(10) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ps_message (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    body VARCHAR(2000) NOT NULL,
+    sent_at DATETIME NOT NULL
+);

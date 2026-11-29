@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Contact')}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main class="container py-5">
+    <h1>Contact</h1>
+    <p>Send feedback about Pizza Archive. Your message and email are visible to signed-in users.</p>
+    <p class="text-success" th:if="${param.sent}">Message sent.</p>
+
+    <form th:action="@{/contact}" th:object="${contact}" method="post" class="chart-panel">
+        <label for="name" class="form-label">Name</label>
+        <input id="name" th:field="*{name}" maxlength="100" required class="form-control">
+        <p class="error" th:errors="*{name}"></p>
+
+        <label for="email" class="form-label mt-3">Email</label>
+        <input id="email" th:field="*{email}" type="email" maxlength="150" required class="form-control">
+        <p class="error" th:errors="*{email}"></p>
+
+        <label for="body" class="form-label mt-3">Message</label>
+        <textarea id="body" th:field="*{body}" rows="5" maxlength="2000"
+                  required class="form-control"></textarea>
+        <p class="error" th:errors="*{body}"></p>
+
+        <button class="btn btn-dark mt-3">Send message</button>
+    </form>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

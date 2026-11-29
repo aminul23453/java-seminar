@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Login')}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main class="container py-5">
+    <h1>Login</h1>
+    <p class="text-success" th:if="${param.registered}">Account created. You can log in now.</p>
+    <p class="error" th:if="${param.error}">Check your username and password.</p>
+    <form th:action="@{/login}" method="post" class="chart-panel">
+        <label for="username" class="form-label">Username</label>
+        <input id="username" name="username" autocomplete="username"
+               class="form-control mb-3" required>
+        <label for="password" class="form-label">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password"
+               class="form-control mb-3" required>
+        <button class="btn btn-dark">Login</button>
+    </form>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

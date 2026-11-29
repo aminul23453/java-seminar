@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Registration')}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main class="container py-5">
+    <h1>Registration</h1>
+    <form th:action="@{/register}" th:object="${registration}" method="post" class="chart-panel">
+        <label for="username" class="form-label">Username</label>
+        <input id="username" th:field="*{username}" autocomplete="username"
+               class="form-control" required minlength="3" maxlength="40">
+        <p class="error" th:errors="*{username}"></p>
+
+        <label for="password" class="form-label mt-3">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password"
+               class="form-control" minlength="8" maxlength="72" required>
+        <p class="error" th:errors="*{password}"></p>
+
+        <button class="btn btn-dark mt-3">Create account</button>
+    </form>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>
