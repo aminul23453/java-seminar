@@ -17,7 +17,7 @@
         <a th:if="${signedIn}" th:href="@{/messages}">Messages</a>
         <a th:href="@{/chart}">Chart</a>
         <a th:if="${administrator}" th:href="@{/admin/pizzas}">CRUD</a>
-        <!-- feature links -->
+        <a th:href="@{/rest}">REST</a>
         <a th:unless="${signedIn}" th:href="@{/login}">Login</a>
         <a th:unless="${signedIn}" th:href="@{/register}">Registration</a>
         <form th:if="${signedIn}" th:action="@{/logout}" method="post" class="m-0">

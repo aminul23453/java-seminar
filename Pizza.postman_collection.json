@@ -1,0 +1,295 @@
+{
+  "info": {
+    "name": "Pizza Archive",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "pizzaId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "List pizzas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/pizzas",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read pizza 1",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/pizzas/1",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject guest write",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/pizzas",
+        "header": [
+          {
+            "key": "X-Pizza-Client",
+            "value": "pizza-archive"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Demo {{$timestamp}}\",\n  \"category\": \"page\",\n  \"vegetarian\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create demo pizza",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/pizzas",
+        "header": [
+          {
+            "key": "X-Pizza-Client",
+            "value": "pizza-archive"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Demo {{$timestamp}}\",\n  \"category\": \"page\",\n  \"vegetarian\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set('pizzaId', String(pm.response.json().id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update demo pizza",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/pizzas/{{pizzaId}}",
+        "header": [
+          {
+            "key": "X-Pizza-Client",
+            "value": "pizza-archive"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Demo {{$timestamp}}\",\n  \"category\": \"knight\",\n  \"vegetarian\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get('pizzaId')) throw new Error('Run Create demo pizza first.');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete demo pizza",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/pizzas/{{pizzaId}}",
+        "header": [
+          {
+            "key": "X-Pizza-Client",
+            "value": "pizza-archive"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get('pizzaId')) throw new Error('Run Create demo pizza first.');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read deleted pizza",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/pizzas/{{pizzaId}}",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get('pizzaId')) throw new Error('Run Create demo pizza first.');"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
