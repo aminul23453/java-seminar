@@ -15,6 +15,8 @@
         <a th:href="@{/database}">Database</a>
         <a th:href="@{/contact}">Contact</a>
         <a th:if="${signedIn}" th:href="@{/messages}">Messages</a>
+        <a th:href="@{/chart}">Chart</a>
+        <a th:if="${administrator}" th:href="@{/admin/pizzas}">CRUD</a>
         <!-- feature links -->
         <a th:unless="${signedIn}" th:href="@{/login}">Login</a>
         <a th:unless="${signedIn}" th:href="@{/register}">Registration</a>

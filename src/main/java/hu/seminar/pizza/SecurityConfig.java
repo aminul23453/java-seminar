@@ -33,8 +33,13 @@ public class SecurityConfig {
 
     @Bean
     public AuthenticationSuccessHandler authenticationSuccessHandler() {
-        return (request, response, authentication) ->
-                response.sendRedirect(request.getContextPath() + "/messages");
+        return (request, response, authentication) -> {
+            boolean isAdmin = authentication.getAuthorities().stream()
+                    .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
+
+            String destination = isAdmin ? "/admin/pizzas" : "/messages";
+            response.sendRedirect(request.getContextPath() + destination);
+        };
     }
 
     @Bean

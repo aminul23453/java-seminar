@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Chart')}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main class="container py-5">
+    <h1>Most ordered pizzas</h1>
+    <p class="lead">Top 10 pizzas by total quantity across the historical orders.</p>
+
+    <div class="chart-panel">
+        <canvas id="pizza-chart" aria-label="Most ordered pizzas bar chart" role="img"></canvas>
+    </div>
+
+    <details class="mt-4 chart-panel">
+        <summary>View chart data</summary>
+        <table class="table">
+            <thead><tr><th>Pizza</th><th>Quantity ordered</th></tr></thead>
+            <tbody>
+            <tr th:each="entry : ${top}">
+                <td th:text="${entry.pizza}"></td>
+                <td th:text="${entry.quantity}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </details>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+
+<script th:src="@{/vendor/chart.umd.min.js}"></script>
+<script th:inline="javascript">
+    const labels = /*[[${labels}]]*/ [];
+    const quantities = /*[[${quantities}]]*/ [];
+
+    new Chart(document.getElementById('pizza-chart'), {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Pizzas ordered',
+                data: quantities,
+                backgroundColor: '#315948'
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            scales: {x: {beginAtZero: true}},
+            plugins: {legend: {display: false}}
+        }
+    });
+</script>
+</body>
+</html>
