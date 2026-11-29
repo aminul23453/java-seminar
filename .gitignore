@@ -1,0 +1,9 @@
+/target/
+/data/
+/config/application-local.properties
+/config/application-server.properties
+/.idea/
+*.iml
+.DS_Store
+Thumbs.db
+ 

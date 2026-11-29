@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Error')}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main class="container py-5">
+    <h1 th:text="|Request failed (${status})|">Request failed</h1>
+    <p th:text="${error}">Try another page.</p>
+    <a th:href="@{/}">Return to the main page</a>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

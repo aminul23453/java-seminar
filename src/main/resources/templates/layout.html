@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title + ' | Pizza Archive'}">Pizza Archive</title>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap-minty.min.css}">
+    <link rel="stylesheet" th:href="@{/site.css}">
+</head>
+<body>
+<nav th:fragment="nav" aria-label="Main navigation" class="site-nav">
+    <div class="container d-flex align-items-center flex-wrap gap-3 py-3">
+        <a class="brand me-3" th:href="@{/}">Pizza Archive</a>
+        <a th:href="@{/}">Mainpage</a>
+        <!-- navigation -->
+    </div>
+</nav>
+<footer th:fragment="footer" class="container py-4 mt-5 footer">
+    Fahim Muntashir Ratul (H1566N) · Md Aminul Islam (PQFBDZ)
+</footer>
+</body>
+</html>

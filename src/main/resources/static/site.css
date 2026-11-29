@@ -1,0 +1,26 @@
+:root {
+    --ink: #272c25;
+    --paper: #f8f6ef;
+}
+
+body { background: var(--paper); color: var(--ink); }
+.site-nav { background: #fff; border-bottom: 1px solid #e4dfd2; }
+.site-nav a, .site-nav button { color: #254438; }
+.brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.3rem; text-decoration: none; }
+
+.hero {
+    display: grid;
+    align-items: center;
+    min-height: 430px;
+    color: #fff9e8;
+    background: linear-gradient(90deg, #182821 10%, rgba(24, 40, 33, .85) 38%, rgba(24, 40, 33, .15) 100%),
+    #314536 url('pizza.jpg') center 55% / cover no-repeat;
+    border-radius: 1.5rem;
+    padding: clamp(1.25rem, 5vw, 4rem);
+}
+
+.hero-copy { max-width: 32rem; }
+.footer { border-top: 1px solid #ded9cd; font-size: .9rem; }
+.error { color: #9b1f32; }
+table { vertical-align: middle !important; }
+.chart-panel { max-width: 780px; }
