@@ -17,15 +17,18 @@ class CatalogueEditor {
                 .query(Long.class).single() > 0;
     }
 
-    void add(String name, String category, boolean vegetarian) {
+    long add(String name, String category, boolean vegetarian) {
+        var key = new org.springframework.jdbc.support.GeneratedKeyHolder();
         jdbc.sql("""
-                INSERT INTO ps_pizza (name, category_name, vegetarian)
-                VALUES (:name, :category, :vegetarian)
-                """)
+            INSERT INTO ps_pizza (name, category_name, vegetarian)
+            VALUES (:name, :category, :vegetarian)
+            """)
                 .param("name", name)
                 .param("category", category)
                 .param("vegetarian", vegetarian)
-                .update();
+                .update(key, "id");
+
+        return java.util.Objects.requireNonNull(key.getKey()).longValue();
     }
 
     boolean update(long id, String name, String category, boolean vegetarian) {

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('REST')}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main class="container py-5">
+    <h1>Pizza REST API</h1>
+    <p><a th:href="@{/api/pizzas}">Open the pizza catalogue as JSON</a></p>
+
+    <div class="table-responsive chart-panel">
+        <table class="table table-striped">
+            <thead><tr><th>Method</th><th>Path</th><th>Access</th></tr></thead>
+            <tbody>
+            <tr><td>GET</td><td>/api/pizzas</td><td>Public</td></tr>
+            <tr><td>GET</td><td>/api/pizzas/{id}</td><td>Public</td></tr>
+            <tr><td>POST</td><td>/api/pizzas</td><td>Admin</td></tr>
+            <tr><td>PUT</td><td>/api/pizzas/{id}</td><td>Admin</td></tr>
+            <tr><td>DELETE</td><td>/api/pizzas/{id}</td><td>Admin</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>For writes, use Basic authentication and <code>X-Pizza-Client: pizza-archive</code>.
+        Send JSON for POST and PUT.</p>
+    <pre>{"name":"Demo Pizza","category":"page","vegetarian":true}</pre>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>
