@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('CRUD')}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main class="container py-5">
+    <h1>Pizza catalogue administration</h1>
+    <p th:if="${notice}" class="alert alert-info" role="status" th:text="${notice}"></p>
+    <a class="btn btn-dark mb-3" th:href="@{/admin/pizzas/new}">Add pizza</a>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead><tr><th>Pizza</th><th>Category</th><th>Vegetarian</th><th>Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="pizza : ${pizzas}">
+                <td th:text="${pizza.name}"></td>
+                <td th:text="${pizza.category}"></td>
+                <td th:text="${pizza.vegetarian ? 'Yes' : 'No'}"></td>
+                <td>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-sm btn-outline-dark"
+                           th:href="@{/admin/pizzas/{id}/edit(id=${pizza.id})}">Edit</a>
+                        <form th:action="@{/admin/pizzas/{id}/delete(id=${pizza.id})}" method="post">
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

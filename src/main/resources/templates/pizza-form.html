@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Pizza form')}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main class="container py-5">
+    <h1 th:text="${pizzaId == null ? 'Add pizza' : 'Edit pizza'}">Pizza form</h1>
+
+    <form method="post" th:object="${pizzaForm}" class="chart-panel"
+          th:action="${pizzaId == null} ? @{/admin/pizzas} : @{/admin/pizzas/{id}(id=${pizzaId})}">
+        <label for="name" class="form-label">Name</label>
+        <input class="form-control" id="name" th:field="*{name}" maxlength="100" required>
+        <p class="error" th:errors="*{name}"></p>
+
+        <label for="category" class="form-label mt-3">Price category</label>
+        <select class="form-select" id="category" th:field="*{category}" required>
+            <option value="">Select a category</option>
+            <option th:each="category : ${categories}"
+                    th:value="${category.name}" th:text="${category.name}"></option>
+        </select>
+        <p class="error" th:errors="*{category}"></p>
+
+        <div class="form-check mt-3">
+            <input class="form-check-input" id="vegetarian" type="checkbox" th:field="*{vegetarian}">
+            <label class="form-check-label" for="vegetarian">Vegetarian</label>
+        </div>
+
+        <button class="btn btn-dark mt-3">Save pizza</button>
+        <a class="ms-3" th:href="@{/admin/pizzas}">Cancel</a>
+    </form>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>
